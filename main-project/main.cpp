@@ -8,6 +8,8 @@ using namespace std;
 #include "file_reader.h"
 #include "constants.h"
 #include "processing.h"
+#include "sorting.h"
+
 
 int main()
 {
@@ -21,6 +23,7 @@ int main()
     try
     {
         read("data.txt", reports, size);
+        heap_sort_by_duration_desc(reports, size);
         cout << "***** Программа конференции *****\n\n";
         for (int i = 0; i < size; i++)
         {
