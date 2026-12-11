@@ -7,6 +7,7 @@ using namespace std;
 #include "conference_program.h"
 #include "file_reader.h"
 #include "constants.h"
+#include "processing.h"
 
 int main()
 {
@@ -23,25 +24,31 @@ int main()
         cout << "***** Программа конференции *****\n\n";
         for (int i = 0; i < size; i++)
         {
-            /********** вывод времени **********/
+            
             cout << "Время...........: ";
             cout << setw(2) << setfill('0') << reports[i]->start.hour << ':';
             cout << setw(2) << setfill('0') << reports[i]->start.minute << " - ";
             cout << setw(2) << setfill('0') << reports[i]->end.hour << ':';
             cout << setw(2) << setfill('0') << reports[i]->end.minute;
             cout << '\n';
-            /********** вывод автора **********/
+            
             cout << "Автор...........: ";
             cout << reports[i]->author.last_name << " ";
             cout << reports[i]->author.first_name << " ";
             cout << reports[i]->author.middle_name;
             cout << '\n';
-            /********** вывод темы доклада **********/
+            
             cout << "Тема доклада....: ";
             cout << '"' << reports[i]->topic << '"';
             cout << '\n';
             cout << '\n';
         }
+        int longest = process(reports, size);
+        cout << "Самый длинный доклад: ";
+        cout << setw(2) << setfill('0') << longest / 60 << ':';
+        cout << setw(2) << setfill('0') << longest % 60;
+        cout << '\n';
+
         for (int i = 0; i < size; i++)
         {
             delete reports[i];
