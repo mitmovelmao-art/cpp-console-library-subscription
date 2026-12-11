@@ -37,7 +37,7 @@ void read(const char* file_name, Report* array[], int& size)
             file >> item->author.last_name;
             file >> item->author.first_name;
             file >> item->author.middle_name;
-            file.read(tmp_buffer, 1); // чтение лишнего символа пробела
+            file.read(tmp_buffer, 1); 
             file.getline(item->topic, MAX_STRING_SIZE);
             array[size++] = item;
         }
